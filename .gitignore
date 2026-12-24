@@ -1,0 +1,9 @@
+node_modules/
+client/dist/
+config/data-dir.json
+*.sqlite*
+*.zip
+.env
+*.log
+.DS_Store
+Thumbs.db

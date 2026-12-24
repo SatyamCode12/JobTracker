@@ -1,0 +1,146 @@
+/* shadcn/ui-inspired design tokens in pure CSS (zero Tailwind).
+ * Supports light, dark, and system preference via data-theme on <html>.
+ */
+
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+
+  --sidebar-width: 240px;
+  --topbar-height: 56px;
+
+  /* Light theme (default) */
+  --background: #fafafa;
+  --surface: #ffffff;
+  --surface-subtle: #f4f4f5;
+  --surface-hover: #f0f0f2;
+  --foreground: #09090b;
+  --foreground-secondary: #3f3f46;
+  --muted-foreground: #71717a;
+
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --ring: #18181b;
+
+  --primary: #18181b;
+  --primary-foreground: #fafafa;
+  --primary-hover: #27272a;
+
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+
+  /* Restrained semantic accents */
+  --info: #1d4ed8;
+  --info-bg: #eff6ff;
+  --info-border: #bfdbfe;
+
+  --success: #15803d;
+  --success-bg: #f0fdf4;
+  --success-border: #bbf7d0;
+
+  --warning: #b45309;
+  --warning-bg: #fffbeb;
+  --warning-border: #fde68a;
+
+  --danger: #b91c1c;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.14);
+  --overlay-bg: rgba(9, 9, 11, 0.45);
+}
+
+/* Explicit dark theme */
+[data-theme="dark"] {
+  --background: #0c0c0e;
+  --surface: #141417;
+  --surface-subtle: #1c1c20;
+  --surface-hover: #222227;
+  --foreground: #fafafa;
+  --foreground-secondary: #d4d4d8;
+  --muted-foreground: #a1a1aa;
+
+  --border: #27272a;
+  --border-strong: #3f3f46;
+  --ring: #e4e4e7;
+
+  --primary: #fafafa;
+  --primary-foreground: #09090b;
+  --primary-hover: #e4e4e7;
+
+  --accent: #222227;
+  --accent-foreground: #fafafa;
+
+  --info: #60a5fa;
+  --info-bg: rgba(37, 99, 235, 0.16);
+  --info-border: rgba(96, 165, 250, 0.35);
+
+  --success: #4ade80;
+  --success-bg: rgba(22, 163, 74, 0.16);
+  --success-border: rgba(74, 222, 128, 0.35);
+
+  --warning: #fbbf24;
+  --warning-bg: rgba(217, 119, 6, 0.16);
+  --warning-border: rgba(251, 191, 36, 0.35);
+
+  --danger: #f87171;
+  --danger-bg: rgba(220, 38, 38, 0.16);
+  --danger-border: rgba(248, 113, 113, 0.35);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.6);
+  --overlay-bg: rgba(0, 0, 0, 0.68);
+}
+
+/* System preference fallback when data-theme is unset or "system" */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: #0c0c0e;
+    --surface: #141417;
+    --surface-subtle: #1c1c20;
+    --surface-hover: #222227;
+    --foreground: #fafafa;
+    --foreground-secondary: #d4d4d8;
+    --muted-foreground: #a1a1aa;
+
+    --border: #27272a;
+    --border-strong: #3f3f46;
+    --ring: #e4e4e7;
+
+    --primary: #fafafa;
+    --primary-foreground: #09090b;
+    --primary-hover: #e4e4e7;
+
+    --accent: #222227;
+    --accent-foreground: #fafafa;
+
+    --info: #60a5fa;
+    --info-bg: rgba(37, 99, 235, 0.16);
+    --info-border: rgba(96, 165, 250, 0.35);
+
+    --success: #4ade80;
+    --success-bg: rgba(22, 163, 74, 0.16);
+    --success-border: rgba(74, 222, 128, 0.35);
+
+    --warning: #fbbf24;
+    --warning-bg: rgba(217, 119, 6, 0.16);
+    --warning-border: rgba(251, 191, 36, 0.35);
+
+    --danger: #f87171;
+    --danger-bg: rgba(220, 38, 38, 0.16);
+    --danger-border: rgba(248, 113, 113, 0.35);
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.6);
+    --overlay-bg: rgba(0, 0, 0, 0.68);
+  }
+}
